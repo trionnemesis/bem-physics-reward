@@ -1,0 +1,4 @@
+chat template tokens verified: 4320
+p0.tsv 20 max_abs_logits 2.2931884764432198e-05 max_abs_hidden 0.0003128121826172503 max_relative_L2 3.4220470199938856e-06
+p1.tsv 20 max_abs_logits 3.8176660154931596e-05 max_abs_hidden 0.0004138854248054713 max_relative_L2 4.22198013294416e-06
+p2.tsv 20 max_abs_logits 3.24383300771558e-05 max_abs_hidden 0.0005760097167986089 max_relative_L2 6.2135173118163065e-06

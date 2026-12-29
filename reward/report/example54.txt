@@ -1,0 +1,8 @@
+model proposes B, removal 5%
+code mass_removed_pct radius_mm Khat_right_I Khat_right_II Khat_left_I Khat_left_II straight_S straight MTS_S MTS abs_angle_deg
+A 0 0.000000 1.064927 -0.000063 1.047893 -0.000098 1.000000 pass 1.000000 pass 0.006791
+B 5 35.682482 1.089856 0.057994 1.034504 0.058026 0.975746 pass 0.973014 pass 6.057903
+C 10 50.462650 1.126848 0.145374 1.010380 0.144191 0.937281 fail 0.922648 fail 14.247704
+D 15 61.803872 1.176743 0.267391 0.970805 0.261844 0.882483 fail 0.844584 fail 23.460080
+E 20 71.364965 1.239098 0.430053 0.908893 0.413652 0.811926 fail 0.745115 fail 32.245693
+BEM maximum over five choices, straight: B, MTS: B. Crack-only criterion, not a safety certification.

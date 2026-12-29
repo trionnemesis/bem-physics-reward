@@ -1,0 +1,424 @@
+{
+  "10.1007/978-94-015-8648-1": {
+    "DOI": "10.1007/978-94-015-8648-1",
+    "title": [
+      "Solution of Crack Problems"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1996
+        ]
+      ]
+    },
+    "container-title": [
+      "Solid Mechanics and Its Applications"
+    ]
+  },
+  "10.1002/nme.1620100206": {
+    "DOI": "10.1002/nme.1620100206",
+    "title": [
+      "Solution of plane elasticity problems by the displacement discontinuity method. I. Infinite body solution"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1976,
+          1
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1976,
+          1
+        ]
+      ]
+    },
+    "container-title": [
+      "International Journal for Numerical Methods in Engineering"
+    ],
+    "volume": "10",
+    "issue": "2",
+    "page": "301-343"
+  },
+  "10.1016/j.engfracmech.2012.09.032": {
+    "DOI": "10.1016/j.engfracmech.2012.09.032",
+    "title": [
+      "Fatigue crack growth analysis of assembled plate structures with dual boundary element method"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2013,
+          1
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2013,
+          1
+        ]
+      ]
+    },
+    "container-title": [
+      "Engineering Fracture Mechanics"
+    ],
+    "volume": "98",
+    "page": "200-213"
+  },
+  "10.1016/j.enganabound.2015.12.002": {
+    "DOI": "10.1016/j.enganabound.2015.12.002",
+    "title": [
+      "Dual boundary element analysis of fatigue crack growth, interaction and linkup"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2016,
+          3
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2016,
+          3
+        ]
+      ]
+    },
+    "container-title": [
+      "Engineering Analysis with Boundary Elements"
+    ],
+    "volume": "64",
+    "page": "176-195"
+  },
+  "10.1115/1.3656897": {
+    "DOI": "10.1115/1.3656897",
+    "title": [
+      "On the Crack Extension in Plates Under Plane Loading and Transverse Shear"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1963,
+          12,
+          1
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1963,
+          12,
+          1
+        ]
+      ]
+    },
+    "container-title": [
+      "Journal of Basic Engineering"
+    ],
+    "volume": "85",
+    "issue": "4",
+    "page": "519-525"
+  },
+  "10.1115/1.3656900": {
+    "DOI": "10.1115/1.3656900",
+    "title": [
+      "A Critical Analysis of Crack Propagation Laws"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1963,
+          12,
+          1
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1963,
+          12,
+          1
+        ]
+      ]
+    },
+    "container-title": [
+      "Journal of Basic Engineering"
+    ],
+    "volume": "85",
+    "issue": "4",
+    "page": "528-533"
+  },
+  "10.1007/BF00012619": {
+    "DOI": "10.1007/bf00012619",
+    "title": [
+      "Slightly curved or kinked cracks"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1980,
+          4
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1980,
+          4
+        ]
+      ]
+    },
+    "container-title": [
+      "International Journal of Fracture"
+    ],
+    "volume": "16",
+    "issue": "2",
+    "page": "155-169"
+  },
+  "10.1137/16M1082469": {
+    "DOI": "10.1137/16m1082469",
+    "title": [
+      "Survey of Multifidelity Methods in Uncertainty Propagation, Inference, and Optimization"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2018,
+          1
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2018,
+          1
+        ]
+      ]
+    },
+    "container-title": [
+      "SIAM Review"
+    ],
+    "volume": "60",
+    "issue": "3",
+    "page": "550-591"
+  },
+  "10.1016/j.jcp.2023.112381": {
+    "DOI": "10.1016/j.jcp.2023.112381",
+    "title": [
+      "Deep reinforcement learning for adaptive mesh refinement"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2023,
+          10
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2023,
+          10
+        ]
+      ]
+    },
+    "container-title": [
+      "Journal of Computational Physics"
+    ],
+    "volume": "491",
+    "page": "112381"
+  },
+  "10.1016/j.cma.2025.118601": {
+    "DOI": "10.1016/j.cma.2025.118601",
+    "title": [
+      "Mechanics-informed machine learning prediction of crack path in heterogeneous materials"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2026,
+          3
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          3
+        ]
+      ]
+    },
+    "container-title": [
+      "Computer Methods in Applied Mechanics and Engineering"
+    ],
+    "volume": "450",
+    "page": "118601"
+  },
+  "10.1080/00401706.1970.10488634": {
+    "DOI": "10.1080/00401706.1970.10488634",
+    "title": [
+      "Ridge Regression: Biased Estimation for Nonorthogonal Problems"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1970,
+          2
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1970,
+          2
+        ]
+      ]
+    },
+    "container-title": [
+      "Technometrics"
+    ],
+    "volume": "12",
+    "issue": "1",
+    "page": "55-67"
+  },
+  "10.1007/s10994-006-6226-1": {
+    "DOI": "10.1007/s10994-006-6226-1",
+    "title": [
+      "Extremely randomized trees"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2006,
+          4
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2006,
+          3,
+          2
+        ]
+      ]
+    },
+    "container-title": [
+      "Machine Learning"
+    ],
+    "volume": "63",
+    "issue": "1",
+    "page": "3-42"
+  },
+  "10.1115/1.3153665": {
+    "DOI": "10.1115/1.3153665",
+    "title": [
+      "A Mixed-Mode Crack Analysis of Isotropic Solids Using Conservation Laws of Elasticity"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          1980,
+          6,
+          1
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          1980,
+          6,
+          1
+        ]
+      ]
+    },
+    "container-title": [
+      "Journal of Applied Mechanics"
+    ],
+    "volume": "47",
+    "issue": "2",
+    "page": "335-341"
+  },
+  "10.1002/nme.2579": {
+    "DOI": "10.1002/nme.2579",
+    "title": [
+      "Gmsh: A 3‐D finite element mesh generator with built‐in pre‐ and post‐processing facilities"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2009,
+          9,
+          10
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2009,
+          5,
+          7
+        ]
+      ]
+    },
+    "container-title": [
+      "International Journal for Numerical Methods in Engineering"
+    ],
+    "volume": "79",
+    "issue": "11",
+    "page": "1309-1331"
+  },
+  "10.21105/joss.02369": {
+    "DOI": "10.21105/joss.02369",
+    "title": [
+      "scikit-fem: A Python package for finite element assembly"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2020,
+          8,
+          21
+        ]
+      ]
+    },
+    "issued": {
+      "date-parts": [
+        [
+          2020,
+          8,
+          21
+        ]
+      ]
+    },
+    "container-title": [
+      "Journal of Open Source Software"
+    ],
+    "volume": "5",
+    "issue": "52",
+    "page": "2369"
+  }
+}

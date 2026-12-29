@@ -1,0 +1,6 @@
+numpy==2.3.5
+scipy==1.17.0
+scikit-fem==11.0.0
+gmsh==4.13.1
+transformers==4.57.3
+# For the optional reference language model only, also install torch==2.8.0 from the CPU wheel index.

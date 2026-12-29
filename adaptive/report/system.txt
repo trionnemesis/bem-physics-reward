@@ -1,0 +1,7 @@
+Toolchain used for the recorded study
+g++ (Debian 14.2.0-19) 14.2.0
+Linux x86_64, AMD EPYC 9V74
+4 vCPU quota, 16 GiB cgroup memory limit
+OpenBLAS 0.3.29 pthread LP64, one BLAS thread, 4 OpenMP threads
+C++17, -O3 -Wall -Wextra -Wpedantic -fopenmp
+Independent FEM validation under Python 3.12.14

@@ -1,0 +1,4 @@
+flat_inf_max_abs=1.3059775e-11
+finite_spectral_max_abs=1.9074275e-06
+mirror_max_abs=1.5543122e-15
+PASS: MTS signs, Paris scaling, invalid paths

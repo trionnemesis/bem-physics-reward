@@ -1,0 +1,4 @@
+PASS: 15,840 distinct off-grid cracks and 960 old calibration/training geometries
+straight PASS: calls, error bands, no-hole pairing, exact matches, classification, false approvals and S errors
+mts PASS: calls, error bands, no-hole pairing, exact matches, classification, false approvals and S errors
+N192 audit PASS: all 480 paired cases

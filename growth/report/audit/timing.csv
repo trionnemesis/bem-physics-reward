@@ -1,0 +1,2 @@
+mode,paths,steps,threads,setup_s,wall_s,cpu_s,L,M,P,H,D,guards
+audit,384,6144,4,2.5131191670000002,760.61409256299999,2699.6791360000002,0,0,6144,6144,0,0

@@ -1,0 +1,2 @@
+mode,paths,steps,threads,setup_s,wall_s,cpu_s,L,M,P,H,D,guards
+extrapolate,6,96,2,0.098876997999999994,6.1064108810000004,4.8397249999999996,96,96,0,0,0,0

@@ -1,0 +1,2 @@
+mode,paths,steps,threads,setup_s,wall_s,cpu_s,L,M,P,H,D,guards
+matched,6,96,2,1.988274995,15.39781417,18.705086999999999,96,96,24,24,0,0

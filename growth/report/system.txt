@@ -1,0 +1,32 @@
+Main run, 29 December 2026
+System       Debian GNU/Linux 13 (trixie), x86_64
+CPU model    AMD EPYC 9V74, cgroup quota equivalent to 4 cores, 16 GiB memory limit
+C++          GCC 14.2.0, LP64, C++17, -O3 -Wall -Wextra -Wpedantic -fopenmp
+Linear alg.  OpenBLAS 0.3.29 pthread, LP64, 1 thread per BLAS operation
+Threads      4 OpenMP paths, OPENBLAS_NUM_THREADS=1
+Timing       Wall is elapsed time. Process CPU time sums work across threads.
+             startup for exterior/hole LU is included within reported wall time.
+             Separate sequential main runs, one timing observation per policy.
+             Resolution checks and reflection studies overlapped other work.
+             Do not compare their wall times with the main series.
+Training     train=732901, cal=732902, test=732903
+Other seeds  paired random=914734, stratified bootstrap=731771, reflected trial=928113
+Additional   seed=732905 small run 2 threads, seed=732906 repeat deployments
+             2 threads. The 64-step and replication runs overlapped. Timing
+             of supplementary jobs is given only to document running costs.
+Python       3.12.14, standard library for analysis and verification
+FEM          Gmsh 4.13.1, scikit-fem 11.0.0, NumPy 2.3.5, SciPy 1.17.0
+Scope        Numerical investigation, linearly elastic plane stress, 320000 cycles.
+             All inputs are synthetic. No measured battery, power or service rate.
+             No accelerator, hosted inference, or per-query fee required.
+Counting     One H mesh invocation is one high call. P paired except for the
+             H/D density comparison. Building inputs and verification are
+             recorded separately from prediction. See protocol and thesis.
+Changes      Step-transfer variants are separate builds of the same algorithms.
+             Default still uses 16 blocks. Later input parsing checks the entire
+             CSV header, disallows missing fields and accepts a UTF-8 BOM.
+             An unused straight-slit validation placeholder was moved opposite
+             the void for off-design inputs. No operator in polyline growth uses
+             the dummy slit. Custom IDs with identical first and last letters
+             are counted once in the corresponding subgroup.
+

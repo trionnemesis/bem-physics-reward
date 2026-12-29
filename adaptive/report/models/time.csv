@@ -1,0 +1,2 @@
+stage,N,calls,blocks,A,B,C,D,wall_s,cpu_s,peak_KiB,min_opening,max_balance
+training_and_io,0,0,0,0,0,0,0,0.50574674900000005,0.50573400000000002,4672,0,0

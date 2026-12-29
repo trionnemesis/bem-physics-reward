@@ -1,0 +1,8 @@
+The three feature caches are numerical outputs computed from Qwen/Qwen2.5-0.5B-Instruct.
+Checkpoint 7ae557604adf67be50417f59c2c2f167def9a775
+https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct
+License of upstream model: Apache License 2.0, included as QWEN-LICENSE.txt.
+The original model weights are NOT included. No fine-tuned parameters modify the upstream files.
+Each tab-delimited feature row has a case id, five next-token logits (" A" to " E")
+and 896 last-layer post-RMSNorm values. Template formats are in tools/reference.py.
+All geometries and simulated responses used here are synthetic.

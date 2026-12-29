@@ -1,0 +1,2 @@
+mode,paths,steps,threads,setup_s,wall_s,cpu_s,L,M,P,H,D,guards
+learned,6,96,2,0.433160604,4.8461573299999996,5.3816119999999996,96,96,0,0,0,0

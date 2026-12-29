@@ -1,0 +1,9 @@
+mesh max abs S difference, changed cases 0.005224479979450969 9
+mesh max abs S difference, changed cases 0.0011364686552028935 1
+mesh max abs S difference, changed cases 0.006360948634653862 10
+changed choice under rewording exact 438
+changed choice under rewording sft 441
+changed choice under rewording frozen 480
+PASS: all physical label arithmetic and every summary row independently reconstructed.
+PASS: MTS numeric maximization, 7200 cases, FEM comparison max delta S 0.0006666032192562676
+PASS: all template transfer counts and rewards

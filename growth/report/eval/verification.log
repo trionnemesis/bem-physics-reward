@@ -1,0 +1,7 @@
+agent verified 6144 steps, H = 309
+learned verified 6144 steps, H = 0
+medium verified 6144 steps, H = 0
+extrapolate verified 6144 steps, H = 0
+periodic verified 6144 steps, H = 384
+matched verified 6144 steps, H = 309
+PASS: independent ledger and mechanics checks, paired metrics checked

@@ -1,0 +1,2 @@
+mode,paths,steps,threads,setup_s,wall_s,cpu_s,L,M,P,H,D,guards
+reference,6,96,2,1.88136568,41.212476060999997,47.419832999999997,0,0,96,96,0,0

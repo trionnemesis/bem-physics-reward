@@ -1,0 +1,2 @@
+mode,paths,steps,threads,setup_s,wall_s,cpu_s,L,M,P,H,D,guards
+agent,24,1536,4,9.0194251059999999,129.82091364199999,239.344244,1536,1536,28,28,0,0

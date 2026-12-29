@@ -1,0 +1,2 @@
+mode,paths,steps,threads,setup_s,wall_s,cpu_s,L,M,P,H,D,guards
+dense,24,384,4,13.903667235,508.82569790899998,1418.8277169999999,0,0,0,384,384,0

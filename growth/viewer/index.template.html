@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline'; img-src data:">
+<title>裂縫往哪裡走？｜逐步對照邊界元素解</title>
+<style>
+:root{--ink:#122f42;--faint:#526b7a;--teal:#006f68;--line:#d5e0e6;--rust:#b54222;--muted:#eef3f4;--dark:#103446;--warm:#fff4e9}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f7;color:var(--ink);font:15px/1.6 system-ui,'PingFang TC','Noto Sans CJK TC','Microsoft JhengHei',sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--dark);color:white;border-bottom:4px solid #38ada4}
+main,.head{max-width:1176px;margin:auto;padding:0 26px}
+.head{padding-top:23px;padding-bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1,h2,h3,p{margin:0}
+h1{font-size:27px;font-weight:680;letter-spacing:.025em}
+h2{font-size:18px;line-height:1.45}h3{font-size:15px}
+.eyebrow{color:#a1dcd6;font-size:12px;font-weight:650;letter-spacing:.12em;margin-bottom:4px}
+.mini{font-size:13px;color:var(--faint)} .white{color:#c2dce7}
+.head-right{text-align:right;font-size:14px;min-width:238px}
+.head-right strong{font-size:22px;color:#8fe4d6}
+main{margin-top:18px;margin-bottom:44px}
+.controls,.main-card,.aside,.detail,.chart{background:white;border:1px solid var(--line);border-radius:12px}
+.controls{display:grid;grid-template-columns:1.34fr 1.1fr .96fr .8fr minmax(186px,1.28fr);align-items:end;gap:14px;padding:14px 18px 16px}
+label{font-size:13px;color:var(--faint);font-weight:560;display:block}
+select,button{font:inherit;font-size:14px;color:var(--ink);padding:8px 10px;border:1px solid #bad0d7;border-radius:6px;min-height:40px;cursor:pointer;background:white}
+select{width:100%;margin-top:3px}
+button{font-weight:600;white-space:nowrap}
+button:hover,select:hover{background:#eef8f6;border-color:var(--teal)}
+:focus-visible{outline:3px solid #148b9a;outline-offset:2px}
+.jump{display:flex;gap:6px;justify-content:flex-end}.jump button{flex-grow:1;background:var(--muted);border-color:var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:17px 0;gap:0}
+.stats div{padding-left:20px;border-left:1px solid #bdcfd6}
+.stats div:first-child{padding-left:6px;border:none}
+.stats span{color:var(--faint);font-size:13px}.stats strong{display:block;font-size:24px;letter-spacing:.01em;font-weight:670}
+.stats small{font-size:13px;font-weight:500}
+em{font-style:normal;color:var(--teal)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:14px}
+.main-card{padding:17px 20px;min-width:0}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.toprow select{width:auto;font-size:13px;padding:4px 8px;min-height:32px;margin:0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--faint);margin-top:7px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.key{width:22px;border-top:3px solid var(--teal);display:inline-block}
+.key.ref{border-top:2px dashed #233e56}.key.old{border-color:#99aab4}
+.key.h{border:2px solid var(--rust);border-radius:50%;width:11px;height:11px}
+svg{display:block;max-width:100%;font:12px system-ui,'Noto Sans CJK TC',sans-serif;color:#4c6372;overflow:visible}
+#path{width:100%;height:270px;margin-top:6px}#errors{height:157px;width:100%}
+#plate{width:84px;height:155px;flex-shrink:0}
+.note{min-height:22px;font-size:12px;color:var(--faint)}
+.warn{color:var(--rust);font-weight:650}
+.timeline{padding-top:12px;margin-top:11px;border-top:1px solid var(--line)}
+.transport{display:flex;align-items:center;gap:7px}
+#play{background:var(--teal);color:white;border-color:var(--teal);min-width:68px}
+#prev,#next{padding:7px 12px}.count{min-width:68px;font-size:14px;font-weight:650;text-align:right}
+input[type=range]{flex:1;width:80px;accent-color:var(--teal);cursor:pointer}
+#decision{font-size:14px;color:var(--teal);font-weight:550;margin-top:10px;min-height:23px}
+#decision.high{color:var(--rust)} #audit{margin-top:6px;font-size:13px;color:#415E6B} .jump button:disabled{cursor:default;color:#738394;opacity:.55}
+.aside{padding:16px 18px;min-width:0}
+.spec{display:flex;align-items:center;gap:10px;padding:8px 0 11px;border-bottom:1px solid var(--line)}
+#spec-data{font-size:13px;line-height:1.83}
+#actiontitle{margin-top:12px}
+.tinytable{width:100%;border-collapse:collapse;margin-top:7px;font-size:13px}
+td,th{text-align:right;padding:5px 2px;border-bottom:1px solid #e1eaee}
+th{font-weight:580;color:var(--faint)}
+td:first-child,th:first-child{text-align:left}
+td:nth-child(2){color:var(--teal);font-weight:620}
+.chart,.detail{margin-top:14px;padding:17px 20px}
+.chart .toprow{margin-bottom:4px}
+#err-summary{font-size:13px}
+#bars{display:block}
+.scroll{overflow-x:auto;max-width:100%;margin-top:11px}
+#steps{width:100%;border-collapse:collapse;min-width:744px;font-size:13px}
+#steps th,#steps td{padding:7px 8px}
+#steps th{background:#f0f5f6}
+#steps tr.current{background:#def3ef}#steps tbody tr:hover{background:#ecf8f6;cursor:pointer}
+#steps td:first-child button{border:0;background:transparent;min-height:24px;padding:0 3px;text-decoration:underline;text-underline-offset:3px;color:var(--teal)}
+#steps .fine{color:var(--rust);font-weight:650}
+details summary{cursor:pointer;font-size:16px;font-weight:630}
+.expl{padding-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:18px;color:var(--faint);font-size:14px}
+.expl p+p{margin-top:8px}
+footer{font-size:13px;color:var(--faint);margin:18px 4px}
+@media(max-width:940px){
+ .controls{grid-template-columns:1.4fr 1.2fr 1fr .8fr}.jump{grid-column:1/-1;justify-content:flex-start}.jump button{flex-grow:0;min-height:32px;padding:4px 12px}
+ .grid{grid-template-columns:1fr}.aside{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+ .aside>h2{grid-row:1;grid-column:1}.aside .spec{grid-row:2;grid-column:1;border:none;padding:0}
+ .aside #actiontitle{grid-row:1;grid-column:2;margin:0}.tinytable{grid-row:2;grid-column:2}
+ #spec-data{font-size:14px}.stats strong{font-size:21px}
+}
+@media(max-width:670px){
+ body{font-size:14px}main,.head{padding-left:12px;padding-right:12px}main{margin-top:12px}
+ .head{display:block;padding-top:16px;padding-bottom:14px}h1{font-size:22px}.eyebrow{font-size:11px}
+ .head-right{text-align:left;line-height:1.6;margin-top:7px}.head-right strong{font-size:17px}
+ .controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 11px;padding:12px}
+ select{padding:7px 5px;font-size:13px}
+ .stats{grid-template-columns:1fr 1fr;gap:11px 0;margin:14px 0}.stats div{padding-left:13px}.stats div:nth-child(odd){padding-left:5px;border:none}
+ .stats span{font-size:12px}.stats strong{font-size:20px}
+ .main-card,.aside,.chart,.detail{padding:14px 12px}h2{font-size:16px}
+ .legend{gap:6px 12px;font-size:12px}.key{width:17px}
+ #path{height:223px}#errors{height:153px}
+ .transport{gap:4px;flex-wrap:wrap}.transport input{order:-1;width:100%;flex:auto;margin:2px 6px 11px}
+ #prev,#next{padding:6px 14px}.count{margin-left:auto}.aside{display:block}
+ .aside .spec{gap:16px;padding:5px 0;border-bottom:1px solid var(--line)}.aside #actiontitle{margin-top:12px}
+ #spec-data{line-height:1.7}.tinytable{font-size:14px}.tinytable td{padding:5px 3px}
+ .expl{display:block}.expl>div+div{margin-top:10px}#err-summary{font-size:12px}
+}
+@media print{body{background:white}.controls,.transport,.jump{display:none}.main-card,.chart,.aside{break-inside:avoid}.grid{grid-template-columns:1fr}.head{color:#132f42;background:white}.head *{color:inherit}.scroll{overflow:visible}#steps{min-width:0}#steps td,#steps th{padding:3px;font-size:10px}}
+#timeCheck[hidden],.cohorts[hidden],.cohorts button[hidden]{display:none}
+.cohorts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 12px}
+.cohorts div{display:flex;align-items:center;gap:3px;padding:3px;border:1px solid #d6e1e6;background:#e6edef;border-radius:8px}
+.cohorts button{min-height:32px;background:transparent;border:1px solid transparent;font-size:13px;padding:4px 12px}
+.cohorts button[aria-pressed=true]{cursor:default;background:white;border-color:#bbd3d5;color:#005d57;box-shadow:0 1px 3px #1b41461a}
+.cohorts button:hover{border-color:#94b5b5}
+.cohorts small{color:var(--faint);font-size:13px}
+.cohorts small.attn{color:#a93c20;font-weight:600}
+#csv{font-size:13px;min-height:30px;color:#07645e;padding:4px 10px;border-color:#b6cdcc}
+@media(max-width:470px){.cohorts{gap:6px}.cohorts div{width:100%}.cohorts button{flex:1;padding:4px 2px;font-size:12px}.cohorts small{font-size:12px}}
+#timeCheck .intro{margin:8px 0 14px;max-width:76ch}
+.res-select{display:grid;grid-template-columns:1.2fr 1.1fr auto;gap:12px;align-items:end}
+#sectionPath{width:100%;display:block;height:274px;margin-top:9px}
+#timeCheck .resnote{font-size:14px;color:var(--faint);line-height:1.7;margin-top:5px}
+#timeCheck .resline{display:flex;gap:9px 23px;align-items:center;flex-wrap:wrap;margin-top:17px;font-size:14px}
+.c16,.c32,.c64{font-weight:700}
+.c16{color:#17384e}.c32{color:#ae4920}.c64{color:#066b65}
+#resFacts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#resFacts td,#resFacts th{text-align:right;padding:7px 6px}
+#resFacts td:first-child,#resFacts th:first-child{text-align:left}
+#resFacts table{font-size:13px;min-width:0;width:100%}
+#timeCheck summary{font-size:17px;font-weight:680}
+#timeCheck h3{font-size:14px;margin-bottom:8px}
+.res-select button{background:#f0f7f6;color:#105b5b}
+@media(max-width:800px){#resFacts{grid-template-columns:1fr;gap:16px}.res-select{grid-template-columns:1fr 1fr}.res-select button{grid-column:1/-1}}
+@media(max-width:490px){.res-select{grid-template-columns:1fr}#resFacts td,#resFacts th{font-size:12px;padding:6px 3px}#sectionPath{height:215px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div><div class="eyebrow">計算破壞力學　／　C++ 邊界元素法</div><h1>鋸齒裂縫的擴展路徑</h1></div><div class="head-right" id="overview"></div></div></header>
+<main>
+<section class="cohorts" hidden aria-label="比較不同批次">
+<div role="group" aria-label="試片批次">
+<button data-set="main" aria-pressed="true">主試驗</button>
+<button data-set="repeat" aria-pressed="false" hidden>另抽等量</button>
+<button data-set="small" aria-pressed="false" hidden>兩塊試片</button>
+</div>
+<small id="batchInfo" aria-live="polite"></small>
+</section>
+<section class="controls" aria-label="選取實驗">
+<label>比較方法<select id="method"><option value="agent">自適應 AI 代理</option><option value="learned">學習修正，不加密</option><option value="extrapolate">雙網格外推</option><option value="medium">單一 M 網格</option><option value="periodic">固定第 8 步加密</option><option value="matched">等總次數隨機加密</option></select></label>
+<label>初始裂縫<select id="family"><option value="S">S　直裂縫</option><option value="Z">Z　雙折角</option></select></label>
+<label>剪力歷程<select id="history"><option value="F">F　固定</option><option value="A">A　交替</option><option value="R">R　不規則</option></select></label>
+<label>試片<select id="plateid"></select></label>
+<div class="jump"><button id="worst">全批最大偏差</button><button id="most">最多加密</button></div>
+</section>
+<section class="stats" aria-label="目前路徑的完整十六步統計">
+<div><span>本路徑 16 步細算次數</span><strong id="calls"></strong></div>
+<div><span>最大同步偏差</span><strong id="peak"></strong></div>
+<div><span>末端偏差／參考新增弧長</span><strong id="relative"></strong></div>
+<div><span>平均方向差</span><strong id="angle"></strong></div>
+</section>
+<div class="grid">
+<section class="main-card">
+<div class="toprow"><h2>裂縫尖端的移動軌跡</h2><select aria-label="軌跡顯示" id="zoom"><option value="1">實際比例</option><option value="25">偏差放大 25 倍</option><option value="100">偏差放大 100 倍</option><option value="all">含完整初始裂縫</option></select></div>
+<div class="legend"><span><i class="key old"></i>既有裂縫</span><span><i class="key ref"></i>全程細算</span><span><i class="key"></i><b id="selected"></b></span><span><i class="key h"></i>加密步末</span></div>
+<svg role="img" id="path" aria-label="兩條獨立計算的裂縫折線"></svg>
+<div class="note" id="zoomnote"></div>
+<div class="timeline">
+<div class="transport"><button id="play">播放</button><button id="prev" aria-label="上一步">−</button><button id="next" aria-label="下一步">＋</button><input aria-label="推進至步數" type="range" min="1" max="16" id="step" value="16"><span class="count" id="count"></span></div>
+<div aria-live="polite" id="decision"></div><p id="audit"></p>
+</div>
+</section>
+<aside class="aside">
+<h2 id="name"></h2><div class="spec"><svg id="plate" role="img" aria-label="含孔平板與初始裂縫"></svg><div id="spec-data"></div></div>
+<h3 id="actiontitle"></h3>
+<table class="tinytable"><thead><tr><th>當步量值</th><th>選定方法</th><th>全程細算</th></tr></thead><tbody id="compare"></tbody></table>
+</aside>
+</div>
+<section class="chart">
+<div class="toprow"><h2>同一循環數下的尖端距離</h2><span id="err-summary"></span></div>
+<svg id="errors" role="img" aria-label="十六步尖端距離，磚紅表示該步曾加密"></svg>
+<div class="note">單位為 µm。點選任一步可查看細節。磚紅柱代表該步有加密，較早累積的偏差仍會保留。</div>
+</section>
+<section class="detail">
+<div class="toprow"><h2>每步紀錄</h2><span class="mini">角度相對平板水平軸，長度以 mm 表示</span><button type="button" id="csv">下載本條 CSV</button></div>
+<div class="scroll"><table id="steps"><thead><tr><th>步</th><th>剪拉比</th><th>方位角</th><th>參考角</th><th>步長</th><th>參考步長</th><th>距離 µm</th><th>風險 µm</th><th>細算</th></tr></thead><tbody></tbody></table></div>
+</section>
+<details class="detail" hidden id="timeCheck"><summary>延伸比較　同一試片走 16、32、64 步</summary>
+<p class="mini intro">這裡只使用主試驗預先選定的 24 條路徑。每個載重區塊都維持 20,000 循環，分成一、二或四步，在每個新尖端重新計算方向與長度。選單獨立於上方的批次和試片。</p>
+<div class="res-select">
+<label>補充試片與剪力歷程<select id="resCase"></select></label>
+<label>軌跡顯示<select id="resType"><option value="refs">全程細算的三種步數</option><option value="agent32">32 步代理與全程細算</option><option value="agent64">64 步代理與全程細算</option><option value="dense">16 步主參考與更細網格</option></select></label>
+<button type="button" id="locate">在主試驗中查看</button>
+</div>
+<div class="resline" id="resLegend"></div>
+<svg id="sectionPath" role="img" aria-label="補充試片的裂縫路徑，起始尖端為原點"></svg>
+<div id="resFacts">
+<div><h3>同一步數，代理與全程細算的差距</h3>
+<table><thead><tr><th>步數</th><th>細算</th><th>節省率</th><th>最大差 µm</th></tr></thead><tbody id="policyGap"></tbody></table></div>
+<div><h3>全程細算，改變解析度的差距</h3>
+<table><thead><tr><th>比較方式</th><th>最大差 µm</th><th>末端差 µm</th></tr></thead><tbody id="refGap"></tbody></table></div>
+</div>
+<p class="resnote">兩軸等比例，單位為 mm。折線各自推進到 320,000 循環。距離只在共同的累積循環數上比較，單位為 µm。更細網格使用 H 和 D 外推，其餘全程細算使用 P 和 H 外推。</p>
+</details>
+<details class="detail"><summary>如何讀這些數字</summary>
+<div class="expl"><div><h3>獨立推進</h3><p>每個載重區塊有 20,000 個循環。參考組和選定方法各自沿自己的折線推進，使用相同載重。最大同步偏差是 16 個相同步末中，兩尖端距離的最大值。圖只呈現計算資料，沒有實體裂縫量測。</p><p>全程細算每步解 P 與 H 兩層，再外推兩個應力強度因子。代理每步先解 L 與 M，利用回歸模型修正，依風險決定是否追加 P 與 H。細算次數按 H 計。風險是代理預估的局部位移誤差分數，與已累積的尖端距離不同。事後核對在代理的同一個起點補算細網格，原提案差及採用後差都用該處的細算位移向量作為基準。</p></div><div><h3>圖形與範圍</h3><p>座標原點為初始右尖端，兩軸等尺度。實際比例下兩條線常近乎重合。放大模式只將選定方法相對參考解的偏差向量放大，表格及統計始終使用原始座標。</p><p>試片寬 200 mm、高 400 mm。只允許右尖端擴展，採最大環向應力準則與示例 Paris 型律。數值參考、網格與循環步長均會影響結果。未校準材料參數，無法據此評估安全壽命。</p></div></div></details>
+<footer id="foot"></footer>
+</main>
+<script>
+"use strict";
+const results=/*PAYLOAD*/;
+/*VIEWER*/
+</script></body></html>

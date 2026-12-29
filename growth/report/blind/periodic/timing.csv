@@ -1,0 +1,2 @@
+mode,paths,steps,threads,setup_s,wall_s,cpu_s,L,M,P,H,D,guards
+periodic,384,6144,4,3.8516713199999999,71.217118229999997,269.91558600000002,6144,6144,384,384,0,0

@@ -1,0 +1,10 @@
+# Keep the reproducibility manifests valid on Windows checkouts.
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.tsv -diff linguist-generated=true
+**/report/** linguist-generated=true
+**/data/**/*.csv linguist-generated=true
+**/BEM_*.html -diff linguist-generated=true

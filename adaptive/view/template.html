@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>裂縫開孔設計的自動加密決策</title>
+<style>
+:root{--ink:#152f40;--sub:#49606d;--green:#04675e;--sky:#e3f2ee;--red:#a23d20;--orange:#fff3e4;--rule:#cbdadf;--pale:#f4f7f6;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--ink);font:15px/1.55 "Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:25px 26px}h1,h2,h3,p{margin:0}h1{font-size:30px;font-weight:760;letter-spacing:.01em}h2{font-size:20px} h3{font-size:16px}
+p,.sub,small{color:var(--sub);font-size:13px}.kicker{font-size:12px;font-weight:bold;color:var(--green);letter-spacing:.12em}
+header,.row,.pick,.choices,.labelbar{display:flex;gap:13px;align-items:center;flex-wrap:wrap}
+header,.row,.labelbar{justify-content:space-between}header{align-items:end;margin-bottom:16px}
+button,select,input{font:inherit;font-size:14px;padding:7px 11px;border:1px solid #abbfc5;background:white;color:var(--ink);border-radius:6px;max-width:100%}
+select,button{cursor:pointer}button:hover,select:hover{border-color:var(--green);color:var(--green)}
+:focus-visible{outline:3px solid #148c83;outline-offset:2px}button[aria-pressed=true],button#go{background:var(--ink);color:white}
+label{font-size:12px;color:var(--sub);font-weight:bold}label select{display:block;margin-top:4px;font-weight:400}
+section{background:white;border:1px solid var(--rule);border-radius:12px;margin-bottom:14px;padding:17px 22px}
+.summary{display:grid;grid-template-columns:1.22fr 1.15fr .84fr .79fr;gap:10px;margin-bottom:15px}
+.summary>div{border-left:1px solid var(--rule);padding-left:21px}
+.summary>div:first-child{border:0;padding-left:0}
+.summary span,.summary small{display:block;font-size:13px;color:var(--sub)}
+strong.num{font:680 32px/1.35 system-ui;color:var(--ink)}
+strong#saving{color:var(--green)}
+table{width:100%;text-align:right;font-size:13px;border-collapse:collapse}
+td,th{border-bottom:1px solid #e0e9ea;padding:6px}th{font-weight:600;color:var(--sub);font-size:12px}
+th:first-child,td:first-child{text-align:left}tbody tr:last-child td{border:0}
+tr.selected{background:#e9f5f1;font-weight:600;color:var(--green)}tr.active{background:var(--orange)}
+.scroll{overflow-x:auto}#comparison{min-width:510px}.gauge{height:7px;border-radius:2px;background:#e2e9e9;position:relative;min-width:70px}
+.gauge i{display:block;background:#7a9ca8;height:100%;border-radius:2px}.selected .gauge i{background:var(--green)}
+.gauge:before{content:'';position:absolute;width:1.5px;right:10%;height:14px;top:-3px;z-index:2;background:var(--red)}
+#comparison th:nth-child(3){width:29%;text-align:center}.bad{color:var(--red)}.ok{color:var(--green)}
+.note{margin-top:9px}.pick,.choices{gap:6px}.pick input{width:126px}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:10px;padding-bottom:13px;border-bottom:1px solid var(--rule)}
+.story{display:grid;grid-template-columns:235px minmax(0,1fr);gap:24px;padding-top:12px}
+.geometry{border-right:1px solid var(--rule);padding-right:15px;display:flex;align-items:center;flex-direction:column;justify-content:center}
+svg text{font-family:inherit}#plate{height:228px;width:185px;max-width:100%}
+#detail{min-width:0}#caption{margin:5px 0 10px}#actions{min-width:530px}
+#actions th,#actions td{white-space:nowrap}#actions button{padding:4px 9px;font-size:13px}#calls{font-size:13px;font-weight:500;color:var(--green)}
+#explain{padding:10px 13px;background:#e8f3f2;border-left:3px solid var(--green);color:var(--ink);font-size:14px;margin:10px 0}
+#status{font-size:13px;color:var(--sub)}.outline{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}.outline p{max-width:94ch}
+#extra{background:#f2f5f7;padding:9px 13px;color:var(--ink);margin-top:8px}#extra[hidden]{display:none}
+footer{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:0 5px}
+@media(max-width:850px){main{padding:15px}section{padding:15px}.summary>div{padding-left:10px}strong.num{font-size:26px}
+.story{grid-template-columns:174px minmax(0,1fr);gap:14px}.geometry{padding-right:5px}#plate{height:195px}.summary span,.summary small{font-size:12px}th,td{padding:5px 4px}}
+@media(max-width:720px){main{padding:14px 10px}h1{font-size:24px}h2{font-size:17px}.summary{grid-template-columns:1fr 1fr;gap:10px}.summary>div:nth-child(3){border:0;padding-left:0}.story{display:flex;flex-direction:column;gap:9px}
+.geometry{border:0;display:grid;grid-template-columns:42% 1fr;align-items:center}#plate{height:182px;grid-row:1/3}.geometry h3{align-self:end}#dimensions{align-self:start;margin-top:5px}footer{display:block}footer p{margin-top:8px}
+.pick,.choices{flex-wrap:wrap}.choices select,.choices button,.pick button{font-size:12px;padding:7px}.pick input{font-size:13px;min-width:110px}.choices{gap:8px}.row{gap:8px}.status{font-size:12px}.labelbar{gap:4px}section{padding:12px}.sub{font-size:12px}header{margin-bottom:12px}#actions,#comparison{min-width:0;font-size:12px}
+#comparison th:nth-child(3),#comparison td:nth-child(3){display:none}
+#comparison th,#comparison td{padding:5px 2px}#actions th:nth-child(3),#actions td:nth-child(3){display:none}
+#actions th,#actions td{padding:5px 2px;font-size:12px}#actions button{padding:3px 4px;font-size:12px}.summary strong.num{font-size:25px}.pick button{font-size:13px}}
+@media(max-width:402px){.summary strong.num{font-size:22px}#actions td,#actions th,#comparison th,#comparison td{font-size:11px}
+#actions th:nth-child(2),#actions td:nth-child(2){display:none}#comparison th:nth-child(6),#comparison td:nth-child(6){display:none}}
+@media print{body,section{background:white}main{padding:0}section{break-inside:avoid}.choices,.pick{display:none}}
+</style></head><body>
+<main>
+<header>
+<div><div class="kicker">計算破壞力學　／　C++ 邊界元素法</div><h1>哪些開孔方案需要細算</h1><p>比較自動加密和全部細算。每題選出能保留至少 95% 起裂載重的最大減重率。</p></div>
+<div class="row"><label>起裂準則<select id="criterion"><option value="0">直進</option><option value="1">最大環向應力</option></select></label>
+<label>測試組別<select id="group">
+<option value="ABC">主測試 A 至 C</option><option value="A">A　水平裂縫</option><option value="B">B　斜裂縫</option><option value="C">C　斜裂縫與新孔位</option><option value="D">D　臨界壓力測試</option><option value="ALL">A 至 D 合併</option></select></label></div>
+</header>
+<noscript>請使用支援 JavaScript 的瀏覽器，或開啟隨附 PDF。</noscript>
+<section aria-label="測試結果">
+<div class="summary">
+<div><span>Agent 節省的細算比例</span><strong class="num" id="saving"></strong><small id="goal"></small></div>
+<div><span id="agreementTitle">與 N96 的選孔一致率</span><strong class="num" id="agreement"></strong><small id="match"></small></div>
+<div><span>實際細算次數</span><strong class="num" id="n96"></strong><small id="howmany"></small></div>
+<div><span>誤放件數</span><strong class="num" id="unsafe"></strong><small>選到低於 95% 的方案</small></div></div>
+<div class="scroll">
+<table id="comparison"><thead><tr><th>方法</th><th>細算次數</th><th>紅線為節省 90% 的目標</th><th>節省比例</th><th>錯選</th><th>誤放</th></tr></thead><tbody id="methods"></tbody></table></div>
+<p class="note" id="cost"></p>
+</section>
+<section>
+<div class="row"><h2>逐題查看決策</h2><div id="status" role="status"></div></div>
+<nav aria-label="挑選幾何">
+<div class="choices"><select id="filter" aria-label="篩選題目">
+<option value="any">全部題目</option><option value="asked">曾呼叫細算</option><option value="skip">未呼叫細算</option><option value="flip">細算後改選</option><option value="coarse">只粗算會選錯</option><option value="dense">有 N192 複核</option><option value="change">N192 改變選擇</option><option value="wrong">Agent 錯選</option></select>
+<button id="prev">上一題</button><button id="next">下一題</button></div>
+<div class="pick"><input type="text" autocomplete="off" aria-label="題號" id="cid" value="B-8-95"><button id="go">查題號</button><button id="reset">關鍵案例</button></div>
+</nav>
+<div id="story" class="story">
+<div class="geometry"><h3 id="title"></h3>
+<svg id="plate" role="img" aria-label="板材、孔及裂縫依比例繪製" viewBox="-117 -239 234 478">
+<defs><marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#294e62"/></marker></defs>
+<rect x="-100" y="-200" width="200" height="400" fill="#e5eef1" stroke="#22475c" stroke-width="2.3"/>
+<path d="M-100 0H100 M0 -200V200" stroke="#91aab5" stroke-width="1.2" stroke-dasharray="7 6"/>
+<g id="arrows" stroke="#294e62" stroke-width="3.2" marker-end="url(#arrow)"></g>
+<circle id="hole" stroke="#04675e" fill="white" stroke-width="3.5"/><text id="mass" fill="#04675e" font-size="21" text-anchor="middle" font-weight="bold"></text>
+<path id="crack" stroke="#a93616" stroke-linecap="round" stroke-width="7"/><path id="guide" fill="none" stroke="#a93616" stroke-width="1.6"/><text id="label" fill="#942f16" font-size="22" x="-89">裂縫</text>
+</svg><p id="dimensions"></p></div>
+<div id="detail"><div class="labelbar"><h3 id="verdict"></h3><span id="calls"></span></div>
+<p id="caption">點選減重率查看區間。最後一欄是決策鎖定後獨立計算的答案。</p>
+<div class="scroll"><table id="actions"><thead><tr><th>減重率</th><th>粗算保留率</th><th>送驗前估計</th><th id="referenceTitle">呼叫 N96</th><th>參考保留率</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="explain"></p><p id="extra" hidden></p><p class="note">每題加算細網格時，無孔板也計一次。各候選孔共用這一次的基準。顯示值做了四捨五入，程式用原始精度判定。</p>
+</div></div>
+</section>
+<footer><p><b>資料來源</b>　所有結果由 C++ 預先求解。A 至 C 各 4,800 題，D 的 1,440 題刻意接近門檻。<span id="supplementNote"></span></p>
+<p><b>限制</b>　一致率衡量選孔決策能否重現該組參考解。A 至 D 的 N192 抽查偏重臨界案例。這些模擬只評估指定裂縫的起裂載重，沒有驗算整板強度、孔緣降伏或裂縫後續路徑。</p></footer>
+</main>
+<script>
+"use strict";
+/* DATA */
+
+const $=id=>document.getElementById(id), put=(k,v)=>$(k).textContent=v, num=x=>x.toLocaleString('en-US'), mass=i=>(5*i)+'%', pct=(v,n=2)=>(v*100).toFixed(n)+'%', pop=mask=>mask.toString(2).split('1').length-1;
+let deck=[],pos=0,action=3;
+const criterion=()=>+$('criterion').value, group=()=>$('group').value, point=c=>c[7+criterion()];
+const lookup=new Map(cases.map(c=>[c[0],c]));
+const methods=[['agent','學習式 Agent'],['coarse','只做粗算'],['old_band','固定 ±0.6 百分點'],['matched_budget','同額查最近者'],['ten_percent','10% 額度查最近者'],['linear_guard','線性外推與加密'],['descending','細算由大孔查起'],['full','全量細算']];
+const isExtra=()=>['E','F'].includes(group()),reference=()=>isExtra()?'N192':'N96';
+const extraMethods=[['adjusted','學習式 Agent'],['coarse','只做粗算'],['matched_budget','同額查最近者'],['nominal','沿用 N96 區間'],['full','全量細算']];
+if(hasAdditional){
+ $('group').add(new Option('E　追加斜裂縫 N192','E'));
+ $('group').add(new Option('F　追加臨界組 N192','F'));
+ put('supplementNote','E、F 各有 480 題新斜裂縫，直接以 N192 為基準，只評估直進。F 也刻意接近門檻。');
+}
+function metrics(){
+ const extra=isExtra(),key=extra?'adjusted':'agent';
+ if(extra)$('criterion').value='0';
+ $('criterion').disabled=extra;
+ for(let option of $('filter').options)if(['dense','change'].includes(option.value))option.disabled=extra;
+ put('agreementTitle','與 '+reference()+' 的選孔一致率');put('referenceTitle','呼叫 '+reference());
+ const rec=m=>scores[criterion()+'_'+group()+'_'+m];
+ const [n,q,k,u,h,t]=rec(key), goal=2*q<=n;
+ put('saving',pct(1-q/(5*n)));put('goal',goal&&k===n?'達到雙重目標':goal?'節省達標，仍有錯選':'未達節省 90% 的目標');
+ $('saving').style.color=goal&&k===n?'var(--green)':'var(--red)';
+ put('agreement',pct(k/n,k===n?0:3));put('match',num(k)+' / '+num(n)+' 題');
+ put('n96',num(q)); put('howmany','全量 '+num(n*5)+' 次');put('unsafe',num(u));$('unsafe').style.color=u?'var(--red)':'var(--ink)';
+ $('methods').innerHTML=(extra?extraMethods:methods).map(([m,name])=>{
+   const [n,q,k,u]=rec(m),v=1-q/(5*n);
+   return '<tr'+(m===key?' class="selected"':'')+'><td>'+name+'</td><td>'+num(q)+'</td><td><div class="gauge"><i style="width:'+100*v+'%"></i></div></td><td>'+pct(v)+'</td><td'+(n>k?' class="bad"':'')+'>'+num(n-k)+'</td><td'+(u?' class="bad"':'')+'>'+num(u)+'</td></tr>';
+ }).join('');
+ put('cost','Agent 先做 '+num(n*5)+' 次 N32，再做 '+num(h)+' 次較粗的 N24，只有 '+num(t)+' 題用到 '+reference()+'。此處比較細算次數，實際時間另見研究短文。最近者按每批 480 題的 N32 保留率與 95% 的距離排序。');
+}
+function coarse(p){for(let j=4;j>0;j--)if(p[j+5][0]>=.95)return j;return 0}
+function matches(c){
+ const p=point(c), g=group();
+ if(!(g==='ALL'?'ABCD':g).includes(c[0][0]))return false;
+ return {any:true,asked:!!p[1],skip:!p[1],flip:p[2]!==p[3],coarse:coarse(p)!==p[4],dense:p[5]>=0,change:p[5]>=0&&p[5]!==p[4],wrong:p[3]!==p[4]}[$('filter').value];
+}
+function showDeck(id){
+ metrics();
+ deck=cases.filter(matches);pos=Math.max(0,deck.findIndex(c=>c[0]===id));
+ $('story').style.display=deck.length?'':'none';
+ $('prev').disabled=$('next').disabled=deck.length<2;
+ if(!deck.length){put('status','此組沒有符合條件的題目');$('cid').value='';return}
+ show();
+}
+function find(id){
+ const c=lookup.get(id.trim().toUpperCase());
+ if(!c){put('status','找不到題號，請輸入 A-1-1 等格式');return}
+ $('filter').value='any';
+ if(!matches(c))$('group').value=c[0][0];
+ showDeck(c[0]);
+}
+function attr(id,properties){for(const [k,v] of Object.entries(properties))$(id).setAttribute(k,v)}
+$('arrows').innerHTML=[-75,-25,25,75].map(i=>'<path d="M'+i+' -201v-29"/><path d="M'+i+' 201v29"/>').join('');
+function draw(c,j){
+ const [id,x,d,a,ang,hx,hy]=c,theta=ang*Math.PI/180,dx=a*Math.cos(theta),dy=a*Math.sin(theta);
+ attr('hole',{cx:hx,cy:-hy,r:Math.sqrt(4000*j/Math.PI)});
+ attr('mass',{x:hx,y:-hy+7});put('mass',mass(j));
+ attr('crack',{d:'M'+(x-dx)+' '+(d+dy)+' L'+(x+dx)+' '+(d-dy)});
+ attr('guide',{d:'M-38 '+d+' H-10 L'+(x-dx)+' '+(d+dy)});
+ attr('label',{y:d+7});put('title',id);
+ $('dimensions').innerHTML='中心 ('+x.toFixed(isExtra()?5:4)+', −'+d.toFixed(isExtra()?5:4)+') mm<br>半長 '+a.toFixed(isExtra()?5:4)+' mm　角度 '+ang.toFixed(isExtra()?5:4)+'°<br>孔心 ('+hx+', '+hy+') mm<br>孔半徑 '+Math.sqrt(4000*j/Math.PI).toFixed(2)+' mm';
+}
+
+function focusAction(j){
+ const c=deck[pos],p=point(c);action=j;
+ draw(c,j);
+ const [s,pr,y,u,v,z]=p[5+j];
+ const ask=(p[1]>>j)&1,low=(p[0]>>j)&1;
+ for(const b of $('rows').querySelectorAll('button')){
+   let on=+b.dataset.j===j;
+   b.setAttribute('aria-pressed',String(on));b.closest('tr').classList.toggle('active',on);
+ }
+ const how=low&&isExtra()?'加算 N24，原 N96 預測為 '+pct(pr,5)+'，考慮網格差後估計為 '+pct(y,5)+'。':low?'加算 N24，外推得到 '+pct(pr,5)+'，再用迴歸樹修正為 '+pct(y,5)+'。':'粗算離門檻夠遠，沿用粗算結果。';
+ const why=ask?'區間包含 95%，送交 '+reference()+'，判定'+(v>=.95?'通過。':'不通過。'):'區間'+(y>=.95?'全在門檻以上，直接通過。':'全在門檻以下，直接排除。');
+ put('explain','減重 '+mass(j)+'　'+how+'判讀區間為 '+pct(y-u,6)+' 至 '+pct(y+u,6)+'。'+why+'驗算 '+reference()+' 得 '+pct(v,7)+'。');
+ $('extra').hidden=p[5]<0;
+ if(p[5]>=0)put('extra','加密複核　這個孔的 N192 保留率為 '+pct(z,7)+'。比較所有孔徑後，N192 選 '+mass(p[5])+(p[4]===p[5]?'，與 N96 一致。':'，與 N96 的 '+mass(p[4])+' 不同。'));
+}
+function show(){
+ const c=deck[pos],p=point(c);
+ $('cid').value=c[0];put('status','目前第 '+num(pos+1)+' 題，共 '+num(deck.length)+' 題');
+ put('verdict','送驗前 '+mass(p[2])+'　→　Agent '+mass(p[3])+'　／　參考 '+mass(p[4]));
+ $('verdict').className=p[3]===p[4]?'':'bad';
+ put('calls','N32 × 5　N24 × '+pop(p[0])+'　'+reference()+' × '+pop(p[1]));
+ let html='',nearest=Infinity,j0=1;
+ for(let j=1;j<=4;j++){
+   const [s,pr,y,u,v,z]=p[5+j],ask=(p[1]>>j)&1;
+   const dist=$('filter').value==='change'?Math.abs(v-.95):(ask?0:1)+Math.abs(y-.95);
+   if(dist<nearest){nearest=dist;j0=j}
+   html+='<tr><td><button data-j="'+j+'">'+mass(j)+'</button></td><td>'+pct(s,5)+'</td><td>'+pct(y,5)+'</td><td>'+(ask?'加密':'略過')+'</td><td class="'+(v>=.95?'ok':'bad')+'">'+pct(v,6)+'</td></tr>';
+ }
+ $('rows').innerHTML=html;
+ focusAction(j0);
+}
+$('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(b)focusAction(+b.dataset.j)});
+$('group').onchange=()=>{$('filter').value='any';showDeck($('cid').value)};
+$('criterion').onchange=()=>showDeck($('cid').value);
+$('filter').onchange=()=>showDeck();
+$('next').onclick=()=>{pos=(pos+1)%deck.length;show()};
+$('prev').onclick=()=>{pos=(pos+deck.length-1)%deck.length;show()};
+$('go').onclick=()=>find($('cid').value);
+$('cid').addEventListener('keydown',e=>{if(e.key==='Enter')find($('cid').value)});
+$('reset').onclick=()=>{$('group').value='ABC';$('criterion').value='0';find('B-8-95')};
+find('B-8-95');
+</script>
+</body>
+</html>

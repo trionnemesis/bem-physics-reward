@@ -1,0 +1,2 @@
+mode,paths,steps,threads,setup_s,wall_s,cpu_s,L,M,P,H,D,guards
+half,24,768,4,10.289206043,531.20386605299996,797.92071099999998,0,0,768,768,0,0

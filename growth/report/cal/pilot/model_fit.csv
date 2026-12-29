@@ -1,0 +1,2 @@
+train_steps,cal_steps,degree,lambda,coeff_per_mode,threshold_mm,calls,guards,mean_ext_mm,mean_learned_mm,mean_gated_mm,p95_gated_mm,wall_s,cpu_s
+3456,1536,3,1,799,0.00041200474311123113,76,0,0.0011591492732755861,0.0001711050331018105,0.00015901353202848553,0.00038995384376549672,1.678547032,5.261571
