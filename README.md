@@ -6,6 +6,10 @@
 
 [51 頁專題論文](growth/thesis/BEM_Path.pdf) · [破壞力學導讀](docs/fracture-mechanics.md) · [SLM 訓練導讀](docs/slm-training.md) · [研究重現與獨立審稿](docs/review.md) · [研究議題](https://github.com/trionnemesis/bem-physics-reward/issues)
 
+[**▶ 觀看 2 分鐘研究短片｜減重 20%，還能承受原本 95% 的拉力嗎？**](https://www.youtube.com/watch?v=JfCDrUHuaWU) · 英語旁白，繁體中文字幕
+
+<a href="https://www.youtube.com/watch?v=JfCDrUHuaWU"><img src="docs/bem-video-cover.png" width="560" alt="在 YouTube 觀看 BEM Physics Reward 短片，從開孔減重到追蹤鋸齒裂縫"></a>
+
 | 從哪個問題開始 | 第一個指令 | 要觀察的輸出 |
 |---|---|---|
 | [裂縫擴展](growth/README.md) · 哪一步需要更細的網格？ | `make demo` | 16 步的方向、長度、加密決策和參考路徑差 |
