@@ -1,5 +1,7 @@
 # BEM Physics Reward
 
+**繁體中文** · [English](README.en.md)
+
 **裂縫往哪裡長？板上能開多大的孔？如果把求解器的答案當成獎勵，小型語言模型能學會選孔嗎？**
 
 這裡有三個可以分開執行的 C++17 數值實驗。共同起點是二維線彈性破壞力學與邊界元素法（Boundary Element Method, BEM）。只有 `reward/` 使用小型語言模型（Small Language Model, SLM）。另外兩項以數值特徵訓練代理，分別處理選孔與裂縫逐步擴展。
