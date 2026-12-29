@@ -34,12 +34,12 @@ cd bem-physics-reward
 python3 examples/read_cases.py
 ```
 
-上面只讀取 CSV，用 Python 標準函式庫核對選孔、臨界加密與鋸齒路徑。要實際求解或訓練，在 Linux 或 Windows WSL2 安裝下列套件。建議使用 Python 3.10 以上。
+上面只讀取 CSV，用 Python 標準函式庫核對選孔、臨界加密與鋸齒路徑。要實際求解或訓練，在 Linux 或 Windows WSL2 安裝下列套件。建議使用 Python 3.10 以上。三項快速實驗都能只用 CPU 執行。
 
 ```bash
 # Debian / Ubuntu
 sudo apt-get update
-sudo apt-get install -y build-essential libopenblas-dev python3
+sudo apt-get install -y git build-essential libopenblas-dev python3
 
 # 從儲存庫根目錄選一項執行
 make demo        # C++ 分別推進代理和全程細算路徑
@@ -48,7 +48,7 @@ make holes       # 重訓選孔代理，重播 N96 與 N192 評分
 make test        # 檔案校驗、數值複核、範例與三項快速測試
 ```
 
-以上步驟可在 CPU 離線執行，無需 API 金鑰。`make test` 使用已封存的批次答案。完整重算與下載原模型的選項見[重現指南](docs/review.md)。
+下載專案並裝好套件後，以上實驗都能離線執行，無需 API 金鑰。`make test` 使用已封存的批次答案。完整重算與下載原模型的選項見[重現指南](docs/review.md)。
 
 ## 破壞力學路線 · 追蹤鋸齒裂縫
 
@@ -66,7 +66,7 @@ make test        # 檔案校驗、數值複核、範例與三項快速測試
 
 ### 細算次數和路徑偏差怎麼讀？
 
-H 是主試驗採用的最細網格。每個批次先對單一路徑取 16 步中最大的同步尖端距離，再跨路徑取第 95 百分位。主試驗包含 128 塊試片，每塊各跑三種載重。70 條路徑個別未能省足 90%。部署時間從 661.62 秒降至 76.30 秒，減少 88.47%，另需一次性建模約 613.65 秒。
+H 是主試驗採用的最細網格。每個批次先對單一路徑取 16 步中最大的同步尖端距離，再跨路徑取第 95 百分位。主試驗包含 128 塊試片，每塊各跑三種載重。70 條路徑個別未能省足 90%。代理每步仍解兩層粗網格，因此全層合計求解次數由 12,288 增至 12,906。部署時間從 661.62 秒降至 76.30 秒，減少 88.47%，另需一次性建模約 613.65 秒。
 
 **哪些改善能歸功於學習？** 雙網格外推、僅學習修正、再加自適應細算的 P95 分別為 30.595、5.170、4.986 µm。大部分改善來自尖端修正。[配對重抽區間](growth/report/analysis/bootstrap.csv) 尚無法確認加密選時穩定優於等次數隨機排程。
 
@@ -103,8 +103,22 @@ python3 reward/tools/export_jsonl.py --one
 
 GitHub 會顯示 HTML 原始碼或檔案大小提示。請用 **Download raw file** 下載，或直接在本機開啟上表的 HTML。三個檢視器都內含數據。網頁只重播封存結果，實際求解需執行程式。
 
-## 如何接手
+## 下一階段與獨立審稿
 
-先閱讀[獨立審稿與重現指南](docs/review.md)。程式與數據按三個研究問題分開，`data/` 存放輸入、`src/` 存放 C++、`report/` 保存舊結果。新結果寫到各階段的 `runs/` 或 `results/`。版本與實驗限制請隨研究結果一併報告。
+五張 Issue 都指定同一個[研究基準版本 `111ed036292b`](https://github.com/trionnemesis/bem-physics-reward/tree/111ed036292bbc6e52a2650a395c01d288b9f649b3f21e9b39e896761e8b1b8a)，附有取回版本的指令、原始資料、比較方法和完成條件。要做獨立審稿，建議先單獨交付第 1 題。要延伸裂縫成長研究，建議先做第 2 題，因為 24 條配對路徑中，改變步長產生的差距大於網格加密產生的差距。
+
+| 接手角色 | 研究問題 | 預期交件 |
+|---|---|---|
+| [#1 獨立審稿](https://github.com/trionnemesis/bem-physics-reward/issues/1) | 「省下 90%」在哪些條件成立？ | 獨立計分器、逐項證據表、首輪審稿報告 |
+| [#2 破壞力學](https://github.com/trionnemesis/bem-physics-reward/issues/2) | 先縮短循環步長，還是先加密網格？ | C++ 控制器、同循環數比較、成本與誤差曲線 |
+| [#3 代理決策](https://github.com/trionnemesis/bem-physics-reward/issues/3) | 相同 H 預算下，風險選時能勝過固定與隨機排程嗎？ | 配對試驗、多種子結果、超支與失敗紀錄 |
+| [#4 SLM 訓練](https://github.com/trionnemesis/bem-physics-reward/issues/4) | 題述、語言和裂縫幾何改變時，獎勵還能維持嗎？ | 分組與防洩漏測試、逐題預測、泛化比較 |
+| [#5 工程驗證](https://github.com/trionnemesis/bem-physics-reward/issues/5) | 減重 20% 又保留 95% 起裂載重的條件為何？ | 可行範圍、其他失效模式、實體驗證計畫 |
+
+[接手指南](docs/review.md) 有兩份可直接交給研究模型與審稿模型的任務說明。兩個角色請分開工作，先保留獨立判決，再對照結果。未改善、超出預算或證據不足都應記錄。
+
+## 資料與研究範圍
+
+各研究目錄的 `data/` 存放輸入、`src/` 存放 C++、`report/` 保存原始實驗結果。新結果寫入各階段的 `runs/` 或 `results/`。
 
 這是以合成試片進行的數值研究。保留 95% 起裂載重不能推論整板極限強度或實際疲勞壽命。未包含早期 Fortran 90 原碼、個人附件或 Qwen 原始權重。模型出處與適用條款見 [NOTICE](reward/data/NOTICE.txt) 與 [Qwen 授權](reward/data/QWEN-LICENSE.txt)。研究設計、程式、複核及文稿整理使用 OpenAI Codex 協助。
